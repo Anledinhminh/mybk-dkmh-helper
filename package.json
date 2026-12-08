@@ -1,0 +1,16 @@
+{
+  "name": "mybk-dkmh-helper",
+  "version": "3.0.0",
+  "description": "myBK DKMH Pro Helper v3 — đồng bộ giờ server, giữ phiên CAS, theo dõi sĩ số và đăng ký/đổi lớp an toàn có rollback cho HCMUT.",
+  "main": "mybk-dkmh-helper.user.js",
+  "scripts": {
+    "start": "node launch.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}

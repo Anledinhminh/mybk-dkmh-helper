@@ -1,0 +1,10 @@
+# Dependencies
+node_modules/
+
+# Local browser profile / session data (KHÔNG BAO GIỜ PUSH!)
+chrome-profile/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
