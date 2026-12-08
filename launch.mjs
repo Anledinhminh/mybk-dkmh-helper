@@ -26,7 +26,7 @@ async function launchBrowser() {
 
   for (const channel of ['chrome', 'msedge']) {
     try {
-      console.log(`Đang mở trình duyệt (${channel}) với myBK ĐKMH Pro Helper v3...`);
+      console.log(`Đang mở trình duyệt (${channel}) với myBK ĐKMH Pro Helper v4...`);
       const browser = await chromium.launch({ ...baseOpts, channel });
       const context = await browser.newContext({ viewport: null });
       return { browser, context };
@@ -45,13 +45,13 @@ async function injectIfMyBK(page) {
     if (!isSSO && !isDKMH) return;
     const code = loadHelperCode();
     const mounted = await page.evaluate((src) => {
-      if (!window.__MYBK_DKMH_HELPER_LOADED__ && !document.getElementById('mybk-helper-panel') && !document.getElementById('mybk-helper-sso-badge')) {
+      if (!window.__MYBK_DKMH_HELPER_LOADED__ && !document.getElementById('mybk-helper-host') && !document.getElementById('mybk-helper-sso-badge')) {
         const s = document.createElement('script');
         s.textContent = src;
         (document.head || document.documentElement).appendChild(s);
         s.remove();
       }
-      return !!(document.getElementById('mybk-helper-panel') || document.getElementById('mybk-helper-sso-badge'));
+      return !!(document.getElementById('mybk-helper-host') || document.getElementById('mybk-helper-sso-badge'));
     }, code);
     console.log(mounted ? `✅ Đã hiển thị UI Helper trên: ${url}` : `⏳ Đang chờ DOM sẵn sàng trên: ${url}`);
   } catch (_) {
@@ -134,10 +134,10 @@ function attachPageHooks(page) {
   await injectIfMyBK(page);
 
   console.log('==================================================================');
-  console.log('✅ Cửa sổ Chrome riêng của myBK ĐKMH Pro Helper v3 đã mở!');
+  console.log('✅ Cửa sổ Chrome riêng của myBK ĐKMH Pro Helper v4 đã mở!');
   console.log('→ Đã bật chống đóng băng tab nền (đếm ngược 10:00 chuẩn dù chuyển cửa sổ).');
-  console.log('→ Đăng nhập trên CỬA SỔ CHROME VỪA BẬT LÊN (có nhãn ở góc dưới phải).');
-  console.log('→ Sau khi vào ĐKMH, bảng "⚡ myBK Pro v3" tự hiện & đồng bộ giờ server.');
+  console.log('→ Đăng nhập trên CỬA SỔ CHROME VỪA BẬT LÊN.');
+  console.log('→ Sau khi vào ĐKMH, Dynamic Island "myBK Pro" tự hiện ở đáy màn hình (Ctrl+K / Esc để thu gọn).');
   console.log('==================================================================');
 
   // Giữ tiến trình sống cho tới khi người dùng tự đóng Chrome

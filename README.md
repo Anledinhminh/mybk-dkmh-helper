@@ -1,14 +1,15 @@
-# myBK ĐKMH Pro Helper v3.0 (HK262_D2 — 17 TC `IM1031`)
+# myBK ĐKMH Pro Helper v4.0 (HK262_D2 — 17 TC `IM1031`)
 
 Script + Playwright launcher hỗ trợ đồng bộ giờ server myBK, giữ phiên CAS chống timeout, theo dõi sĩ số trực tiếp, hẹn giờ tự F5 mở khóa và đăng ký/đổi lớp tuần tự an toàn có rollback trên `https://mybk.hcmut.edu.vn/dkmh/`.
 
-## Nâng cấp nổi bật ở v3.0
-* **Đồng bộ giờ Server myBK (`Date` header):** Đo độ lệch đồng hồ giữa máy tính và server myBK (tự re-sync trước giờ G 60 giây), tránh F5 sớm/trễ.
-* **Giữ phiên CAS tự động:** Ping nhẹ `HEAD` mỗi 4 phút và cảnh báo âm thanh + viền đỏ ngay nếu phiên bị đá về `sso.hcmut.edu.vn`.
-* **Chống đóng băng tab nền (`launch.mjs`):** Bật cờ chống Chromium throttle timer khi chuyển cửa sổ + tự xử lý hộp thoại native không bị treo + in log trực tiếp ra Terminal.
-* **Đổi lớp 2 tầng + Rollback xác thực:** Hỗ trợ cả đổi trực tiếp lẫn tự hủy lớp cũ khi server yêu cầu, chờ modal xác nhận linh hoạt, không thoát nhầm khi toast thành công hiện trước lúc bảng tải xong, và tự khôi phục lớp cũ (tối đa 2 lượt) nếu lớp mới bị giành mất.
-* **Theo dõi sĩ số 10s/vòng & Auto-snipe nhẹ:** Quét nhẹ không spam, báo chuông khi lớp nhả chỗ; có tab **📋 Phiếu & Nhanh** để tra cứu/đổi 1 môn bất kỳ và nút `✏️` sửa nhóm trực tiếp trên từng bước.
-* **Lưu nhật ký qua F5 & Phím tắt:** `Alt+Shift+Q` (Quét), `Alt+Shift+S` (Dừng gấp), `Alt+Shift+H` (Ẩn/Hiện).
+## Nâng cấp nổi bật ở v4.0
+* **Shadow DOM Dynamic Island UI (3 trạng thái biến hình mượt bằng spring physics):**
+  * **Island thu gọn (`Ctrl+K` / `Esc`):** Viên thuốc nhỏ gọn ở đáy màn hình hiện giờ server + đếm ngược, không che trang myBK.
+  * **Dual-Pane Studio:** Hiện đầy đủ **Mã môn + Tên môn tiếng Việt**, thanh sĩ số đổi màu theo độ nóng, **Lưới TKB tuần kiểu Cron/Amie** có chế độ so sánh **Hiện tại ↔ Sau khi chạy** và **di chuột lên môn là block TKB tương ứng sáng nổi**.
+  * **Live Activity "Flight Deck" + Sonner Toasts:** Khi bấm chạy, bảng tự gấp gọn thành thanh tiến độ mỏng để bạn nhìn rõ trang myBK thao tác trực tiếp phía sau; hiện thông báo gọn và nút `Dừng (Esc)` ngay tức thì.
+  * Hỗ trợ chuyển **Obsidian Dark ↔ Ceramic Light**, bọc trọn trong Shadow DOM chống xung đột CSS với Bootstrap 3 của myBK, kèm **Inline Highlight (`Mục tiêu`)** trực tiếp trên dòng bảng của myBK.
+* **Tạo gói lịch riêng & Chia sẻ JSON cho bạn bè:** Tạo gói mới ngay trong tab **Phiếu & Tạo mới** (tự học tên môn thật từ myBK cho mọi ngành) và **Copy / Nhập JSON** trong 1 click.
+* **Lõi vận hành bền bỉ (từ v3):** Đồng bộ giờ Server myBK (`Date` header, re-sync lúc T-60s), giữ phiên CAS 4 phút/lần, đổi lớp 2 tầng + rollback xác thực tối đa 2 lượt, cửa sổ thử mở khóa 12 × 3s (36s), và chống đóng băng tab nền trong `launch.mjs`.
 
 ## Kế hoạch nạp sẵn (100% lớp `CC`, CS1)
 * **Giữ nguyên:** `EE2035` (`CC03_CC07`)
